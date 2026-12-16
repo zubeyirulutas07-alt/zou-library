@@ -16,11 +16,11 @@ const LOOPS='loop-pulse path-flow';
 // effects that sat in transition groups but don't change the scene: back to motion prompts
 const FX={'motion-glitch-word-swap':'Text effects','motion-word-reform':'Text effects','motion-signal-wobble':'Look'};
 const PG=[
- ['Basics','cut-on-action motivated-transition hide-the-cut match-the-vector sound-the-transition'],
+ ['Basics','cut-on-action motivated-transition hide-the-cut match-the-vector sound-the-transition let-the-effect-cut'],
  ['Restraint','transition-economy save-the-loud-one flash-safety glitch-restraint'],
- ['Bridges and morphs','element-as-bridge fill-the-frame frame-to-card keep-the-container text-as-portal'],
- ['Flow and rhythm','signature-return one-canvas color-worlds react-dont-cut float-beside-speaker'],
- ['Feel','blur-in-blur-out soft-edge-push silhouette-cue']
+ ['Bridges and morphs','element-as-bridge fill-the-frame frame-to-card keep-the-container text-as-portal enter-the-prop open-a-window gather-into-the-logo'],
+ ['Flow and rhythm','signature-return same-door-every-chapter one-canvas color-worlds react-dont-cut float-beside-speaker toss-in-the-evidence hold-the-label cut-both-halves-together'],
+ ['Feel','blur-in-blur-out soft-edge-push silhouette-cue grade-the-turn same-shot-new-state']
 ];
 const M=window.MOTION||[],P=window.PRINCIPLES||[];
 // transitions
