@@ -130,8 +130,10 @@ footer{color:var(--mut);font-size:14px;padding:0 0 40px}
 <script src="motion8.js"></script>
 <script src="motion9.js"></script>
 <script src="motion10.js"></script>
+<script src="motion11.js"></script>
 <script src="captions.js"></script>
 <script src="plugins.js"></script>
+<script src="sections.js"></script>
 
 <script>
 {
@@ -164,7 +166,7 @@ function ciz(){
     const w=tp?'transition':'animation';
     h+=`<section><h2>${esc(ad)} <small>${rs.length} ${w}${rs.length>1?'s':''} · ${esc(rs[0].p)}</small></h2><div class="g${TALL.has(g)?' tall':''}">${rs.map(kart).join('')}</div></section>`;
   }
-  const XS=[['_M','m:','Motion prompts','prompt',window.MOTION,'English phrases for directing an animation, each with a live demo. Write them in the prompt in the order things should happen, or just say the call name ("use motion-slide-in"). The yellow tag shows which animation principle it uses. Click a card to copy its name, or copy the example prompt.'],['_C','c:','Caption styles','caption style',window.CAPTIONS,'Caption styles we use for speech captions across whole videos. Ask for one by its call name ("use caption-karaoke-green"); each card lists the exact font, size, colors and timing rules.'],['_P','p:','Animation principles','principle',window.PRINCIPLES,'The 12 principles of animation: the rules that make motion feel natural. Ask for them by name ("add anticipation", "more squash and stretch") or by call name. Each card links to a motion prompt that uses it.']];
+  const XS=[['_M','m:','Motion prompts','prompt',window.MOTION,'English phrases for directing an animation, each with a live demo. Write them in the prompt in the order things should happen, or just say the call name ("use motion-slide-in"). The yellow tag shows which animation principle it uses. Click a card to copy its name, or copy the example prompt.'],['_X','t:','Transitions','transition',window.TRANSITIONS,'Ways to get from one shot or scene to the next, each with a live demo. Ask for one by its call name ("use motion-whip-pan"). Grouped by how they move: wipes, pushes, cuts, dissolves, object-led, seamless, and flash/glitch.'],['_Q','q:','Transition principles','principle',window.TPRINCIPLES,'The rules behind good transitions: when to use one, which kind, and how to keep it invisible. Ask for them by call name ("follow principle-signature-return"). Use these to pick a transition from the Transitions tab.'],['_C','c:','Caption styles','caption style',window.CAPTIONS,'Caption styles we use for speech captions across whole videos. Ask for one by its call name ("use caption-karaoke-green"); each card lists the exact font, size, colors and timing rules.'],['_P','p:','Animation principles','principle',window.PRINCIPLES,'The 12 principles of animation: the rules that make motion feel natural. Ask for them by name ("add anticipation", "more squash and stretch") or by call name. Each card links to a motion prompt that uses it.']];
   for(const [code,pre,title,unit,LIST,desc] of XS){
     if(!LIST||!(sec==='all'||sec===code||sec.startsWith(pre))) continue;
     const MG=[...new Set(LIST.map(r=>r.g))];let mB=false;
@@ -182,18 +184,20 @@ function ciz(){
   say.textContent='Showing '+n+' item'+(n===1?'':'s');
 }
 let subOpen=true;
-function topOf(x){if(x==='all'||x.startsWith('_'))return x;if(x.startsWith('m:'))return '_M';if(x.startsWith('p:'))return '_P';if(x.startsWith('c:'))return '_C';const r=GRUP.find(z=>z[0]===x);return r&&r[2]?'_T':'_A';}
+function topOf(x){if(x==='all'||x.startsWith('_'))return x;if(x.startsWith('m:'))return '_M';if(x.startsWith('t:'))return '_X';if(x.startsWith('q:'))return '_Q';if(x.startsWith('p:'))return '_P';if(x.startsWith('c:'))return '_C';const r=GRUP.find(z=>z[0]===x);return r&&r[2]?'_T':'_A';}
 function chipCiz(){
   const top=topOf(sec);
-  const TOP=[['all','All'],['_M','Motion prompts'],['_C','Caption styles'],['_P','Animation principles']];
+  const TOP=[['all','All'],['_M','Motion prompts'],['_X','Transitions'],['_Q','Transition principles'],['_C','Caption styles'],['_P','Animation principles']];
   chips.innerHTML=TOP.map(([g,ad])=>`<button class="chip" data-g="${g}" aria-pressed="${g===top}" aria-expanded="${g===top&&subOpen&&g!=='all'}">${esc(ad)}${g!=='all'?' <span aria-hidden="true">▾</span>':''}</button>`).join('');
   let subs=[];
   if(top==='_A') subs=GRUP.filter(z=>!z[2]).map(z=>[z[0],z[1]]);
   if(top==='_T') subs=GRUP.filter(z=>z[2]).map(z=>[z[0],z[1]]);
   if(top==='_M'&&window.MOTION) subs=[...new Set(MOTION.map(r=>r.g))].map(g=>['m:'+g,g]);
+  if(top==='_X'&&window.TRANSITIONS) subs=[...new Set(TRANSITIONS.map(r=>r.g))].map(g=>['t:'+g,g]);
+  if(top==='_Q'&&window.TPRINCIPLES) subs=[...new Set(TPRINCIPLES.map(r=>r.g))].map(g=>['q:'+g,g]);
   if(top==='_C'&&window.CAPTIONS) subs=[...new Set(CAPTIONS.map(r=>r.g))].map(g=>['c:'+g,g]);
   if(top==='_P'&&window.PRINCIPLES) subs=[...new Set(PRINCIPLES.map(r=>r.g))].map(g=>['p:'+g,g]);
-  const all={_A:'All animations',_T:'All transitions',_M:'All motion prompts',_P:'All principles',_C:'All caption styles'}[top];
+  const all={_A:'All animations',_T:'All transitions',_M:'All motion prompts',_X:'All transitions',_Q:'All transition principles',_P:'All principles',_C:'All caption styles'}[top];
   sub.hidden=!subs.length||!subOpen;
   sub.innerHTML=subs.length?[[top,all]].concat(subs).map(([g,ad])=>`<button class="chip" data-g="${g}" aria-pressed="${g===sec}">${esc(ad)}</button>`).join(''):'';
 }
