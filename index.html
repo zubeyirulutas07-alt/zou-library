@@ -6,7 +6,7 @@
 <title>ZOU library</title>
 <meta name="description" content="ZOU library: a visual dictionary of motion-design prompts, caption styles and animation principles, each with a live demo and an After Effects hint.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141216;--card:#1e1b21;--line:#2c2830;--ink:#f3f0ea;--mut:#a59fa9;--acc:#ffd200}
 :root[data-theme=light]{color-scheme:light;--bg:#f4f2ee;--card:#fff;--line:#e2ddd5;--ink:#17141a;--mut:#615b66;--acc:#f2c200}
@@ -19,8 +19,8 @@ h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
 </head>
 <body>
 <style>
-header.w{padding:48px 18px 30px;display:flex;justify-content:center;border-bottom:1px solid var(--line)}
-.zou{margin:0;font-size:min(104px,7.4vw);line-height:1}
+header.w{padding:26px 18px 20px;display:flex;justify-content:center;border-bottom:1px solid var(--line)}
+.zou{margin:0;font-size:min(72px,7.4vw);line-height:1}
 .zou .row{display:flex;align-items:flex-end;gap:.08em;padding:0 .25em;border-bottom:.12em solid #3a3540;box-shadow:0 .16em .2em -.14em rgba(0,0,0,.7)}
 .zou .bk{width:.82em;border-radius:.06em .06em .02em .02em;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:.12em 0;box-shadow:inset -.06em 0 0 rgba(0,0,0,.18)}
 .zou .bk i{display:block;width:100%;height:.07em;background:currentColor;opacity:.28}
@@ -36,10 +36,10 @@ h1 b{color:var(--acc)}
 .demo{display:inline-flex;align-items:center;gap:8px}
 .demo i{display:inline-block;width:46px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),var(--acc))}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
-.bar .w{display:flex;flex-direction:column;gap:10px}
+.bar .w{display:flex;flex-direction:column;gap:8px}
 #q{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 #q:focus,.chip:focus-visible,.c:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
 .chip{flex:none;font:600 14px Inter,sans-serif;padding:9px 13px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--acc);color:#17141a;border-color:var(--acc)}
 #say{color:var(--mut);font-size:14px}
@@ -52,7 +52,7 @@ h1 b{color:var(--acc)}
   <h1 class="zou" aria-label="ZOU library"><span class="row" aria-hidden="true"><span class="bk" style="background:#ffd200;color:#17141a;height:1.3em"><i></i><b>Z</b><i></i></span><span class="bk" style="background:#7F77DD;color:#fff;height:1.18em"><i></i><b>O</b><i></i></span><span class="bk" style="background:#f3f0ea;color:#17141a;height:1.38em"><i></i><b>U</b><i></i></span><span class="gap"></span><span class="bk" style="background:#534AB7;color:#fff;height:1.26em"><i></i><b>L</b><i></i></span><span class="bk" style="background:#ffd200;color:#17141a;height:1.12em"><i></i><b>I</b><i></i></span><span class="bk" style="background:#AFA9EC;color:#17141a;height:1.36em"><i></i><b>B</b><i></i></span><span class="bk" style="background:#3C3489;color:#fff;height:1.22em"><i></i><b>R</b><i></i></span><span class="bk" style="background:#e8e4dc;color:#17141a;height:1.32em;transform:rotate(-7deg);transform-origin:0 100%;margin-left:.14em"><i></i><b>A</b><i></i></span><span class="bk" style="background:#7F77DD;color:#fff;height:1.16em"><i></i><b>R</b><i></i></span><span class="bk" style="background:#ffd200;color:#17141a;height:1.28em"><i></i><b>Y</b><i></i></span></span></h1>
 </header>
 <div class="bar"><div class="w">
-  <input id="q" type="search" placeholder="Search: e.g. bounce, glitch, photo, caption, easing" autocomplete="off">
+  <input id="q" type="search" aria-label="Search the library" placeholder="Search: bounce, glitch, photo, caption… (press / to jump here)" autocomplete="off">
   <div class="chips" id="chips"></div>
   <div class="chips sub" id="sub" hidden></div>
   <div id="say">Loading…</div>
@@ -70,17 +70,6 @@ h2 small{font:400 15px Inter,sans-serif;color:var(--mut)}
 .g.tall{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .c{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;font:inherit}
 .c:hover{border-color:var(--acc)}
-.pv{position:relative;display:block;aspect-ratio:16/9;background:#000;touch-action:pan-y;cursor:ew-resize}
-.tall .pv{aspect-ratio:9/16}
-.im{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.sc{position:absolute;inset:0;background-repeat:no-repeat;background-size:1200% 100%;opacity:0}
-.pv.on .sc{opacity:1}
-.pb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.45);opacity:0}
-.pb b{display:block;height:100%;width:0;background:var(--acc)}
-.pv.on .pb{opacity:1}
-.tg{position:absolute;top:6px;right:6px;font:600 11px Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:2px 6px;opacity:0;transition:opacity .15s}
-.c:hover .tg{opacity:1}
-.pv.on .tg{opacity:0}
 .tx{padding:9px 11px 11px;display:flex;flex-direction:column;gap:3px}
 .ad{font:800 18px "Inter Tight",Inter,sans-serif;color:var(--acc);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 :root[data-theme=light] .ad{color:#17141a}
@@ -89,34 +78,63 @@ h2 small{font:400 15px Inter,sans-serif;color:var(--mut)}
 .mt{font-size:13px;color:var(--mut)}
 .c{background:linear-gradient(180deg,#24212a,#1a171d);border:1px solid #2f2b35;border-radius:16px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 20px -14px rgba(0,0,0,.8)}
 .c:hover,.c:focus-visible{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 18px 40px -16px rgba(255,210,0,.45)}
-.pv,.mv{border-radius:15px 15px 0 0;overflow:hidden}
-.pv{background:radial-gradient(120% 90% at 50% 40%,#16141a,#000)}
-.pv::after,.mv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%,transparent 70%,rgba(0,0,0,.35));z-index:2}
-.im{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.c:hover .im{transform:scale(1.06)}
+.mv{border-radius:15px 15px 0 0;overflow:hidden}
+.mv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%,transparent 70%,rgba(0,0,0,.35));z-index:2}
 .tx{padding:12px 14px 14px;gap:5px}
 .ad{font-size:20px;letter-spacing:-.01em}
 .ne{font-size:14.5px}
 .mt{align-self:flex-start;font:600 12px Inter,sans-serif;color:var(--mut);background:#141216;border:1px solid #2f2b35;border-radius:999px;padding:3px 9px}
 .sf{box-shadow:0 0 12px rgba(255,210,0,.45)}
-.tg{background:var(--acc);color:#17141a}
 h2 small{font:600 13px Inter,sans-serif;color:var(--acc);background:rgba(255,210,0,.1);border:1px solid rgba(255,210,0,.25);border-radius:999px;padding:3px 10px}
 section{margin-top:40px}
 .g{gap:18px}
 :root[data-theme=light] .c{background:#fff;border-color:var(--line)}
 :root[data-theme=light] .mt{background:var(--bg);border-color:var(--line)}
-@media (prefers-reduced-motion:reduce){.c,.im{transition:none}.c:hover{transform:none}.c:hover .im{transform:none}}
+@media (prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
 .ad{font:600 17px "SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif!important;letter-spacing:-.01em;color:var(--ink)!important;gap:4px 8px}
 .ad .px{color:var(--mut);font-weight:500}
 .ad .nn{color:var(--ink)}
 .ad .sf,.ad .pt{margin-left:0}
 .c:hover .ad .nn{color:var(--acc)}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--acc);color:#17141a;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+/* off-screen cards are skipped, so their animations cost nothing */
+.c{content-visibility:auto;contain-intrinsic-size:auto 250px auto 400px}
+.mc{position:relative}
+.mc .mv{cursor:zoom-in}
+.mc .tx{cursor:copy;flex:1}
+.mc .ne{font-weight:600}
+.mc .ex{color:var(--mut)}
+.mc .ae{font:500 12px/1.45 Inter,sans-serif}
+.mc .ae b{color:var(--ink);font-weight:600}
+.c.mc .ex,.c.mc .ae{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.mc .ex{border:0;background:none;padding:0;margin:0}
+.mc .cpb{margin-top:auto}
+.fav{position:absolute;top:6px;right:6px;z-index:4;width:40px;height:40px;border:0;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}
+.c:hover .fav,.c:focus-within .fav,.fav[aria-pressed=true]{opacity:1}
+.fav[aria-pressed=true]{color:var(--acc)}
+.fav:focus-visible,.cpb:focus-visible,dialog button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;opacity:1}
+@media (hover:none){.fav{opacity:.85}}
+#none{padding:40px 0;color:var(--mut)}
+dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(8,7,10,.78)}
+.stage{background:#000;overflow:hidden;aspect-ratio:16/9;position:relative}
+.stage .mv{position:absolute;left:0;top:0;width:240px;height:135px;aspect-ratio:auto;border-radius:0;transform-origin:0 0}
+.stage .mv::after{display:none}
+.dctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:center}
+.dctl button,.dx button{font:600 14px Inter,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.dctl button[aria-pressed=true]{background:var(--acc);color:#17141a;border-color:var(--acc)}
+.dctl .sp{flex:1}
+.dx{padding:18px;display:flex;flex-direction:column;gap:14px}
+.dx h2{font-size:26px;overflow-wrap:anywhere}
+.dx p{margin:0;max-width:70ch}
+.dx h3{margin:0 0 4px;font:600 14px Inter,sans-serif;color:var(--mut)}
+.dx .row{display:flex;flex-wrap:wrap;gap:8px}
+#toast{z-index:9;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--acc);color:#17141a;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 footer{color:var(--mut);font-size:14px;padding:0 0 40px}
 </style>
 <main class="w" id="m"></main>
-<footer class="w">ZOU library · motion prompts, caption styles and animation principles for After Effects and Premiere Pro · click a card to copy its call name.</footer>
+<footer class="w">ZOU library · motion prompts, caption styles and animation principles for After Effects and Premiere Pro · click a preview to see it bigger and in slow motion · click the text to copy the call name.</footer>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>window.META=[];</script>
@@ -134,130 +152,94 @@ footer{color:var(--mut);font-size:14px;padding:0 0 40px}
 <script src="motion12.js"></script>
 <script src="motion13.js"></script>
 <script src="motion14.js"></script>
+<script src="motion15.js"></script>
+<script src="motion16.js"></script>
 <script src="captions.js"></script>
 <script src="plugins.js"></script>
+<script src="polish.js"></script>
 <script src="sections.js"></script>
 
 <script>
 {
-const N=12;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nm=a=>{a=String(a);const p=a.split('-');let k=/^\d+$/.test(p[p.length-1])?a.lastIndexOf('-')+1:a.indexOf('-')+1;if(k<=0)return '<span class="nn">'+esc(a)+'</span>';return '<span class="nmw"><span class="px">'+esc(a.slice(0,k))+'</span><span class="nn">'+esc(a.slice(k))+'</span></span>';};
-const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ');
-const GRUP=[];
-const TALL=new Set(['lgm-vertical','cameralight','vzoom','filmframe','vpage','noise-vertical']);
-// extra search words for the call-name parts
-const ALIAS={background:'bg',lgm:'liquid glass',part:'ui',vertical:'9:16 portrait',paper:'transition',cameralight:'transition flash camera',vzoom:'transition zoom',filmframe:'transition film burn',glitch:'transition',multiscreen:'transition grid split',vpage:'transition page curl',glow:'transition light leak flash',shutter:'transition camera roll',grunge:'transition glitch',distort:'transition',warp:'transition lens spin seamless',noise:'transition grain',blurit:'transition blur'};
-const grupOf=a=>a.startsWith('lgm-')?(a.endsWith('-vertical')?'lgm-vertical':a.split('-').slice(0,2).join('-')):(a.startsWith('noise-')&&a.endsWith('-vertical')?'noise-vertical':a.split('-')[0]);
-const aliasOf=a=>a.split('-').map(p=>ALIAS[p]||'').join(' ');
-let D=[],sec='all';
-const sub=document.getElementById('sub'),m=document.getElementById('m'),q=document.getElementById('q'),say=document.getElementById('say'),chips=document.getElementById('chips'),toast=document.getElementById('toast');
-function kart(r){
-  const ne=r.t+(r.y.length?' · alias: '+r.y.join(', '):'');
-  return `<button class="c" data-a="${esc(r.a)}" data-f="${r.f?1:0}"${r.sp?` data-sp="${r.sp}" data-r="${r.r}" data-n="${r.n}"`:''} title="Move across the image to preview · click to copy the name"><span class="pv"><img class="im" loading="lazy" alt="${esc(r.a)}" src="${(window.IMG||{})[r.a]||''}"><span class="sc"></span><span class="pb"><b></b></span>${r.f?'<span class="tg">scrub ↔</span>':''}</span><span class="tx"><span class="ad">${nm(r.a)}${r.z?'<span class="sf">from scratch</span>':''}</span><span class="ne">${esc(ne)}</span><span class="mt">${esc(r.b)} · ${esc(r.s)} s</span></span></button>`;
+const nm=a=>{const k=a.indexOf('-')+1;return '<span class="px">'+esc(a.slice(0,k))+'</span><span class="nn">'+esc(a.slice(k))+'</span>'};
+const norm=s=>' '+String(s).toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim()+' ';
+const $=i=>document.getElementById(i),sub=$('sub'),m=$('m'),q=$('q'),say=$('say'),chips=$('chips'),toast=$('toast'),dlg=$('dlg');
+const XS=[
+ ['_M','m:','Motion prompts','prompt',window.MOTION,'English phrases for directing an animation, each with a live demo. Write them in the prompt in the order things should happen, or just say the call name ("use motion-slide-in"). The yellow tag shows which animation principle it uses.'],
+ ['_X','t:','Transitions','transition',window.TRANSITIONS,'Ways to get from one shot or scene to the next, each with a live demo. Ask for one by its call name ("use motion-whip-pan"). Grouped by how they move: wipes, pushes, cuts, dissolves, object-led, seamless, and flash/glitch.'],
+ ['_Q','q:','Transition principles','principle',window.TPRINCIPLES,'The rules behind good transitions: when to use one, which kind, and how to keep it invisible. Ask for them by call name ("follow principle-signature-return"). Use these to pick a transition from the Transitions tab.'],
+ ['_C','c:','Caption styles','caption style',window.CAPTIONS,'Caption styles we use for speech captions across whole videos. Ask for one by its call name ("use caption-karaoke-green"); each card lists the exact font, size, colors and timing rules.'],
+ ['_P','p:','Animation principles','principle',window.PRINCIPLES,'The 12 principles of animation: the rules that make motion feel natural. Ask for them by name ("add anticipation", "more squash and stretch") or by call name. Each card links to a motion prompt that uses it.']];
+const BY={};XS.forEach(([,,title,,L])=>(L||[]).forEach(r=>{BY[r.a]=r;r._n=norm(r.a);r._e=norm(r.en);r._s=norm([r.a,r.g,r.en,r.tr,r.ex,r.k,r.p||'',r.rel||'',r.ae||'',r.plug?'plugin '+r.plug.name:'',title].join(' '))}));
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('zou-saved')||'[]').filter(a=>BY[a]))}catch(e){}
+let sec='all',subOpen=true,shown=[];
+const plug=r=>r.plug?`<span class="plg ${r.plug.level}">${r.plug.level=='needs'?'Needs plugin':'Optional plugin'}: <b>${esc(r.plug.name)}</b> · ${esc(r.plug.by)} · ${esc(r.plug.cost)}<small>Without it: ${esc(r.plug.alt)}</small></span>`:'';
+const tags=r=>(r.p?`<span class="pt">${esc(r.p)}</span>`:'')+(r.plug?`<span class="pb2 ${r.plug.level}">${r.plug.level=='needs'?'Plugin':'Plugin optional'}</span>`:'');
+const star=a=>`<button class="fav" data-fav="${esc(a)}" aria-pressed="${fav.has(a)}" aria-label="Save ${esc(a)}">${fav.has(a)?'★':'☆'}</button>`;
+const card=r=>`<div class="c mc" tabindex="0" data-a="${esc(r.a)}"><span class="mv" aria-hidden="true" title="Open bigger">${r.demo}</span>${star(r.a)}<span class="tx" title="Copy the name"><span class="ad"><span class="nmw">${nm(r.a)}</span>${tags(r)}</span><span class="ne">${esc(r.en)}</span><span class="ex">${esc(r.ex)}</span>${r.ae?`<span class="ae"><b>After Effects:</b> ${esc(r.ae)}</span>`:''}${plug(r)}<button class="cpb" data-cp="${esc(r.ex)}">Copy prompt</button></span></div>`;
+// whole-word starts first ("cut" should not find "execute"); loose match only if that finds nothing
+function score(r,t,loose){let s=0;for(const w of t){const f=loose?w:' '+w;if(!r._s.includes(f))return -1;s+=r._n.includes(' '+w+' ')?6:r._n.includes(f)?4:r._e.includes(f)?2:0}return s}
+function draw(){
+ const t=norm(q.value).trim().split(' ').filter(Boolean);
+ const run=loose=>{let n=0;const out=[];
+  for(const [code,pre,title,unit,L,desc] of XS){
+   if(!L||!(sec==='all'||sec==='_S'||sec===code||sec.startsWith(pre)))continue;
+   const G=new Map();
+   L.forEach((r,i)=>{if(sec.startsWith(pre)&&sec!==pre+r.g)return;if(sec==='_S'&&!fav.has(r.a))return;const s=t.length?score(r,t,loose):0;if(s<0)return;if(!G.has(r.g))G.set(r.g,[]);G.get(r.g).push([s,i,r])});
+   if(!G.size)continue;
+   let gs=[...G];if(t.length){gs.forEach(g=>g[1].sort((a,b)=>b[0]-a[0]||a[1]-b[1]));gs.sort((a,b)=>b[1][0][0]-a[1][0][0])}
+   let h=`<div class="tbas"><h1>${title}</h1>${t.length?'':`<p>${desc}</p>`}</div>`;
+   const names=[];for(const [g,rs] of gs){n+=rs.length;h+=`<section><h2>${esc(g)} <small>${rs.length} ${unit}${rs.length>1?'s':''}</small></h2><div class="g">${rs.map(x=>{names.push(x[2].a);return card(x[2])}).join('')}</div></section>`}
+   out.push([t.length?gs[0][1][0][0]:0,h,names]);
+  }if(t.length)out.sort((a,b)=>b[0]-a[0]);shown=out.flatMap(x=>x[2]);return [n,out.map(x=>x[1]).join('')]};
+ let [n,h]=run(false);if(!n&&t.length)[n,h]=run(true);
+ m.innerHTML=h||(sec==='_S'&&!t.length?'<div id="none">Nothing saved yet. Press ☆ on a card and it will wait for you here.</div>':`<div id="none">Nothing matches "${esc(q.value)}"${sec==='all'?'. Try one simpler word, like zoom, bounce or text.':' in this section. <button class="chip" data-all>Search everything</button>'}</div>`);
+ if(window.motionAfter)motionAfter(m);
+ say.textContent=n+' card'+(n===1?'':'s')+(t.length?' found':'');
 }
-function ciz(){
-  const t=norm(q.value).trim().split(/\s+/).filter(Boolean);
-  let n=0,h='';
-  let tBas=false;
-  for(const [g,ad,tp] of GRUP){
-    if(sec!=='all'&&sec!==g&&!(sec==='_A'&&!tp)&&!(sec==='_T'&&tp)) continue;
-    const rs=D.filter(r=>grupOf(r.a)===g&&t.every(w=>norm([r.a,aliasOf(r.a),ad,r.t,r.p,r.k,r.y.join(' ')].join(' ')).includes(w)));
-    if(!rs.length) continue;
-    n+=rs.length;
-    if(tp&&!tBas){tBas=true;h+=`<div class="tbas"><h1>Transitions</h1><p>Put between two clips. Every preview cuts from demo image A (bus) to B (beach). Setup and the exact cut time are in the pack's KULLANIM.md.</p></div>`;}
-    const w=tp?'transition':'animation';
-    h+=`<section><h2>${esc(ad)} <small>${rs.length} ${w}${rs.length>1?'s':''} · ${esc(rs[0].p)}</small></h2><div class="g${TALL.has(g)?' tall':''}">${rs.map(kart).join('')}</div></section>`;
-  }
-  const XS=[['_M','m:','Motion prompts','prompt',window.MOTION,'English phrases for directing an animation, each with a live demo. Write them in the prompt in the order things should happen, or just say the call name ("use motion-slide-in"). The yellow tag shows which animation principle it uses. Click a card to copy its name, or copy the example prompt.'],['_X','t:','Transitions','transition',window.TRANSITIONS,'Ways to get from one shot or scene to the next, each with a live demo. Ask for one by its call name ("use motion-whip-pan"). Grouped by how they move: wipes, pushes, cuts, dissolves, object-led, seamless, and flash/glitch.'],['_Q','q:','Transition principles','principle',window.TPRINCIPLES,'The rules behind good transitions: when to use one, which kind, and how to keep it invisible. Ask for them by call name ("follow principle-signature-return"). Use these to pick a transition from the Transitions tab.'],['_C','c:','Caption styles','caption style',window.CAPTIONS,'Caption styles we use for speech captions across whole videos. Ask for one by its call name ("use caption-karaoke-green"); each card lists the exact font, size, colors and timing rules.'],['_P','p:','Animation principles','principle',window.PRINCIPLES,'The 12 principles of animation: the rules that make motion feel natural. Ask for them by name ("add anticipation", "more squash and stretch") or by call name. Each card links to a motion prompt that uses it.']];
-  for(const [code,pre,title,unit,LIST,desc] of XS){
-    if(!LIST||!(sec==='all'||sec===code||sec.startsWith(pre))) continue;
-    const MG=[...new Set(LIST.map(r=>r.g))];let mB=false;
-    for(const g of MG){
-      if(sec.startsWith(pre)&&sec!==pre+g) continue;
-      const rs=LIST.filter(r=>r.g===g&&t.every(w=>norm([r.a,r.g,r.en,r.tr,r.ex,r.k,r.p||'',r.rel||'',r.ae||'',r.plug?'plugin '+r.plug.name:'',title].join(' ')).includes(w)));
-      if(!rs.length) continue;
-      n+=rs.length;
-      if(!mB){mB=true;h+=`<div class="tbas"><h1>${title}</h1><p>${desc}</p></div>`;}
-      h+=`<section><h2>${esc(g)} <small>${rs.length} ${unit}${rs.length>1?'s':''}</small></h2><div class="g">${rs.map(r=>`<div class="c mc" tabindex="0" data-a="${esc(r.a)}" title="Click to copy the name"><span class="mv" aria-hidden="true">${r.demo}</span><span class="tx"><span class="ad">${nm(r.a)}${r.p?`<span class="pt">${esc(r.p)}</span>`:''}${r.plug?`<span class="pb2 ${r.plug.level}">${r.plug.level=='needs'?'Plugin':'Plugin optional'}</span>`:''}</span><span class="ne">${esc(r.en)}</span><span class="tr">TR: ${esc(r.tr)}</span><span class="ex">${esc(r.ex)}</span>${r.rel?`<span class="mt">Related prompt: ${esc(r.rel)}</span>`:''}${r.ae?`<span class="ae">After Effects: ${esc(r.ae)}</span>`:''}${r.plug?`<span class="plg ${r.plug.level}">${r.plug.level=='needs'?'Needs plugin':'Optional plugin'}: <b>${esc(r.plug.name)}</b> · ${esc(r.plug.by)} · ${esc(r.plug.cost)}<small>Without it: ${esc(r.plug.alt)}</small></span>`:''}<button class="cpb" data-cp="${esc(r.ex)}">Copy prompt</button></span></div>`).join('')}</div></section>`;
-    }
-  }
-  m.innerHTML=h||'<p>No matching animation.</p>';
-  if(window.motionAfter) motionAfter(m);
-  say.textContent='Showing '+n+' item'+(n===1?'':'s');
+const topOf=x=>x==='all'||x[0]==='_'?x:XS.find(s=>x.startsWith(s[1]))[0];
+function bar(){
+ const top=topOf(sec),X=XS.find(s=>s[0]===top);
+ chips.innerHTML=[['all','All'],...XS.map(s=>[s[0],s[2]]),['_S','★ Saved'+(fav.size?' '+fav.size:'')]].map(([g,ad])=>`<button class="chip" data-g="${g}" aria-pressed="${g===top}"${g[0]==='_'&&g!=='_S'?` aria-expanded="${g===top&&subOpen}"`:''}>${esc(ad)}${g[0]==='_'&&g!=='_S'?' <span aria-hidden="true">▾</span>':''}</button>`).join('');
+ sub.hidden=!X||!subOpen;
+ sub.innerHTML=X?[[top,'Everything here'],...[...new Set((X[4]||[]).map(r=>r.g))].map(g=>[X[1]+g,g])].map(([g,ad])=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===sec}">${esc(ad)}</button>`).join(''):'';
 }
-let subOpen=true;
-function topOf(x){if(x==='all'||x.startsWith('_'))return x;if(x.startsWith('m:'))return '_M';if(x.startsWith('t:'))return '_X';if(x.startsWith('q:'))return '_Q';if(x.startsWith('p:'))return '_P';if(x.startsWith('c:'))return '_C';const r=GRUP.find(z=>z[0]===x);return r&&r[2]?'_T':'_A';}
-function chipCiz(){
-  const top=topOf(sec);
-  const TOP=[['all','All'],['_M','Motion prompts'],['_X','Transitions'],['_Q','Transition principles'],['_C','Caption styles'],['_P','Animation principles']];
-  chips.innerHTML=TOP.map(([g,ad])=>`<button class="chip" data-g="${g}" aria-pressed="${g===top}" aria-expanded="${g===top&&subOpen&&g!=='all'}">${esc(ad)}${g!=='all'?' <span aria-hidden="true">▾</span>':''}</button>`).join('');
-  let subs=[];
-  if(top==='_A') subs=GRUP.filter(z=>!z[2]).map(z=>[z[0],z[1]]);
-  if(top==='_T') subs=GRUP.filter(z=>z[2]).map(z=>[z[0],z[1]]);
-  if(top==='_M'&&window.MOTION) subs=[...new Set(MOTION.map(r=>r.g))].map(g=>['m:'+g,g]);
-  if(top==='_X'&&window.TRANSITIONS) subs=[...new Set(TRANSITIONS.map(r=>r.g))].map(g=>['t:'+g,g]);
-  if(top==='_Q'&&window.TPRINCIPLES) subs=[...new Set(TPRINCIPLES.map(r=>r.g))].map(g=>['q:'+g,g]);
-  if(top==='_C'&&window.CAPTIONS) subs=[...new Set(CAPTIONS.map(r=>r.g))].map(g=>['c:'+g,g]);
-  if(top==='_P'&&window.PRINCIPLES) subs=[...new Set(PRINCIPLES.map(r=>r.g))].map(g=>['p:'+g,g]);
-  const all={_A:'All animations',_T:'All transitions',_M:'All motion prompts',_X:'All transitions',_Q:'All transition principles',_P:'All principles',_C:'All caption styles'}[top];
-  sub.hidden=!subs.length||!subOpen;
-  sub.innerHTML=subs.length?[[top,all]].concat(subs).map(([g,ad])=>`<button class="chip" data-g="${g}" aria-pressed="${g===sec}">${esc(ad)}</button>`).join(''):'';
-}
-// ---- scrub: x position over the image -> frame 0..11 of the strip f/<name>.jpg
-function frameAt(pv,i){
-  const c=pv.closest('.c');
-  if(c.dataset.f!=='1') return;
-  const sc=pv.querySelector('.sc');
-  const sp=c.dataset.sp,nr=+(c.dataset.n||1),rr=+(c.dataset.r||0);
-  if(!sc.dataset.ok){sc.style.backgroundImage='url("f/'+encodeURIComponent(sp||c.dataset.a)+'.jpg")';if(sp)sc.style.backgroundSize=(N*100)+'% '+(nr*100)+'%';sc.dataset.ok=1;}
-  i=Math.max(0,Math.min(N-1,i));
-  sc.style.backgroundPosition=(i/(N-1)*100)+'% '+(nr>1?rr/(nr-1)*100:0)+'%';
-  pv.querySelector('.pb b').style.width=((i+1)/N*100)+'%';
-  pv.classList.add('on');
-  pv.dataset.i=i;
-}
-let lastMove=0;
-function scrub(e){
-  lastMove=Date.now();
-  const pv=e.target.closest('.pv');if(!pv) return;
-  const r=pv.getBoundingClientRect();
-  frameAt(pv,Math.floor((e.clientX-r.left)/r.width*N));
-}
-function stop(pv){if(pv){pv.classList.remove('on');delete pv.dataset.i;}}
-m.addEventListener('pointermove',scrub);
-let apT=null,apC=null;
-function apStop(){clearInterval(apT);apT=null;if(apC){stop(apC.querySelector('.pv'));apC=null;}}
-m.addEventListener('pointerover',e=>{
-  const c=e.target.closest('.c');if(!c||c===apC)return;apStop();
-  if(c.classList.contains('mc')||c.dataset.f!=='1')return;
-  apC=c;const pv=c.querySelector('.pv');let i=0;
-  apT=setInterval(()=>{if(Date.now()-lastMove<700)return;frameAt(pv,i);i=(i+1)%N;},120);
-});
-m.addEventListener('pointerout',e=>{if(apC&&!apC.contains(e.relatedTarget))apStop();});
+const toTop=()=>{const y=document.querySelector('.bar').offsetTop;if(scrollY>y)scrollTo(0,y)};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.dataset.g;if(topOf(sec)===g&&g!=='all'&&g!=='_S'){subOpen=!subOpen;bar();return}subOpen=true;sec=g;bar();draw();toTop()});
+sub.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sec=b.dataset.g;bar();draw();toTop()});
+let qt;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{draw();toTop()},120)});
+let tt;const show=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1700)};
+function copy(a){const fb=()=>{const t=document.createElement('textarea');t.value=a;(dlg.open?dlg:document.body).appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}t.remove();show(ok?'Copied "'+a+'"':'Could not copy. Name: '+a)};try{navigator.clipboard.writeText(a).then(()=>show('Copied "'+a+'"'),fb)}catch(e){fb()}}
+function toggle(a){fav.has(a)?fav.delete(a):fav.add(a);try{localStorage.setItem('zou-saved',JSON.stringify([...fav]))}catch(e){}document.querySelectorAll('[data-fav="'+a+'"]').forEach(b=>{b.setAttribute('aria-pressed',fav.has(a));b.textContent=(fav.has(a)?'★':'☆')+(b.classList.contains('fav')?'':fav.has(a)?' Saved':' Save')});bar();if(sec==='_S'&&!dlg.open)draw()}
 
-m.addEventListener('pointerdown',scrub);
-m.addEventListener('pointerover',e=>{const pv=e.target.closest('.pv');if(pv){const c=pv.closest('.c');if(c.dataset.f==='1'){const im=new Image();im.src='f/'+encodeURIComponent(c.dataset.sp||c.dataset.a)+'.jpg';}}});
-m.addEventListener('pointerout',e=>{const pv=e.target.closest('.pv');if(pv&&!pv.contains(e.relatedTarget)) stop(pv);});
-m.addEventListener('keydown',e=>{
-  const c=e.target.closest('.c');if(!c||c.classList.contains('mc')||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')) return;
-  e.preventDefault();const pv=c.querySelector('.pv');
-  const i=pv.dataset.i===undefined?(e.key==='ArrowRight'?0:N-1):(+pv.dataset.i+(e.key==='ArrowRight'?1:-1));
-  frameAt(pv,i);
-});
-m.addEventListener('focusout',e=>{const c=e.target.closest('.c');if(c) stop(c.querySelector('.pv'));});
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.dataset.g;if(topOf(sec)===g&&subOpen&&g!=='all'){subOpen=false;chipCiz();return;}const same=topOf(sec)===g;subOpen=true;if(!same)sec=g;chipCiz();if(!same)ciz();});
-sub.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sec=b.dataset.g;chipCiz();ciz();});
-q.addEventListener('input',ciz);
-let tt;
-const show=(t,ms)=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),ms);};
-m.addEventListener('click',e=>{
-  const c=e.target.closest('.c');if(!c)return;
-  const cpE=e.target.closest('[data-cp]');const a=cpE?cpE.dataset.cp:c.dataset.a;
-  const fb=()=>{const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(x){}t.remove();show(ok?'Copied "'+a+'"':a,ok?1600:2200);};
-  try{navigator.clipboard.writeText(a).then(()=>show('Copied "'+a+'"',1600),fb);}catch(err){fb();}
-});
-if(window.META){D=window.META;chipCiz();ciz();}else{say.textContent='Could not load the list (meta.js missing).';}
+// bigger view with slow motion
+let cur=null,rate=1,paused=false;
+const anims=()=>{const s=dlg.querySelector('.stage');return s?s.getAnimations({subtree:true}):[]};
+const fit=()=>{const s=dlg.querySelector('.stage');if(s)s.firstElementChild.style.transform='scale('+s.clientWidth/240+')'};
+function speed(){anims().forEach(a=>{a.playbackRate=rate;paused?a.pause():a.play()});dlg.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rate));const p=dlg.querySelector('[data-pp]');if(p)p.textContent=paused?'Play':'Pause'}
+function open(a){const r=BY[a];if(!r)return;cur=a;rate=1;paused=false;
+ // the demo is on the page twice now, so its svg ids need their own names
+ let d=r.demo;[...new Set([...d.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]))].forEach(i=>{d=d.split('id="'+i+'"').join('id="'+i+'_big"').split('#'+i+')').join('#'+i+'_big)').split('"#'+i+'"').join('"#'+i+'_big"')});
+ const rel=r.rel&&BY[r.rel];
+ dlg.innerHTML=`<div class="stage" aria-hidden="true"><span class="mv">${d}</span></div><div class="dctl"><button data-pp>Pause</button><button data-r="1">Normal</button><button data-r="0.5">Half speed</button><button data-r="0.25">Quarter speed</button><span class="sp"></span><button data-step="-1" aria-label="Previous card">←</button><button data-step="1" aria-label="Next card">→</button><button data-x>Close</button></div><div class="dx mc"><h2 id="dn">${esc(r.a)}</h2><p>${esc(r.en)}</p><div class="row"><button data-cp="${esc(r.a)}">Copy name</button><button data-cp="${esc(r.ex)}">Copy prompt</button><button data-fav="${esc(r.a)}" aria-pressed="${fav.has(a)}">${fav.has(a)?'★ Saved':'☆ Save'}</button></div><div><h3>Prompt</h3><p>${esc(r.ex)}</p></div>${r.ae?`<div><h3>After Effects</h3><p>${esc(r.ae)}</p></div>`:''}${plug(r)}${rel?`<div class="row"><button data-open="${esc(r.rel)}">Related: ${esc(r.rel)}</button></div>`:''}</div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;if(window.motionAfter)motionAfter(dlg);fit();speed();if(!anims().length)dlg.querySelectorAll('[data-pp],[data-r]').forEach(b=>b.hidden=true);
+ history.replaceState(null,'','#'+a)}
+const step=n=>{const i=shown.indexOf(cur);if(shown.length)open(shown[(i+n+shown.length)%shown.length])};
+addEventListener('resize',()=>dlg.open&&fit());
+dlg.addEventListener('close',()=>{dlg.innerHTML='';history.replaceState(null,'',location.pathname+location.search);if(sec==='_S')draw()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if('x' in D)dlg.close();else if('pp' in D){paused=!paused;speed()}else if(D.r){rate=+D.r;paused=false;speed()}else if(D.step){step(+D.step);dlg.querySelector('[data-step="'+D.step+'"]').focus()}else if(D.cp)copy(D.cp);else if(D.fav)toggle(D.fav);else if(D.open)open(D.open)});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+
+m.addEventListener('click',e=>{if(e.target.closest('[data-all]')){sec='all';bar();draw();return}
+ const f=e.target.closest('[data-fav]');if(f)return toggle(f.dataset.fav);const p=e.target.closest('[data-cp]');if(p)return copy(p.dataset.cp);
+ const c=e.target.closest('.c');if(!c)return;e.target.closest('.mv')?open(c.dataset.a):copy(c.dataset.a)});
+m.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('c'))open(e.target.dataset.a)});
+addEventListener('keydown',e=>{if(e.key==='/'&&!dlg.open&&document.activeElement!==q){e.preventDefault();q.focus();q.select()}});
+const fromHash=()=>{const a=decodeURIComponent(location.hash.slice(1));if(BY[a]&&a!==cur)open(a)};
+addEventListener('hashchange',fromHash);
+bar();draw();fromHash();
 }
 </script>
 </body>
