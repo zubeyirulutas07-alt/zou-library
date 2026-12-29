@@ -162,11 +162,11 @@ pie-explode|Slice as its own shape, Position 12-20 px along its own mid-angle, 1
 timeline-milestones|Line Trim Paths with linear speed, each dot pops the frame the line reaches it
 stat-cards|3D layers, X Rotation 90 → 0 with 4 frame stagger, numbers count with an eased slider and finish with the card
 avatar-stack|Scale 0 → 110 → 100, 3 frame stagger, each overlaps the last by 25-30% with a background-coloured stroke
-atom-orbits|Dots on a null rotating in a precomp, flatten the precomp with Scale Y 35% and rotate it 0, 60, 120°
+atom-orbits|Dots on a null rotating in a precomp, flatten the precomp with Scale Y 35% and rotate it 0, 60, 120°; counter-scale the dots to Scale Y 286% so they stay round
 spiral-in|Per dot: radius = linear(time,inPoint,outPoint,400,0), angle = time*200, position from cos and sin
 fireworks|Line Trim Paths Repeater, 12-16 copies, Start chases End by 4 frames. Rocket trail first for 8 frames
 sparkles|4-point stars, scale 0 → 100 → 0 over 14 frames with random offsets, placed off the edges, never on the text
-mesh-gradient|4-6 blurred ellipses (Fast Box Blur 200+) drifting on slow wiggles, with 3-4% Noise to stop banding
+mesh-gradient|4-6 large radial gradients (or ellipses with very soft feathered masks) drifting on slow wiggles, with 3-4% Noise to stop banding
 holo-foil|Animated gradient over the card in Overlay or Color Dodge, gradient offset linked to the card's Y Rotation
 clay-3d|Element 3D or C4D with a rough material; in 2D: soft gradient, inner highlight, squash 110/90 for 3 frames
 wireframe|Two versions of the same render (wire, shaded) with the same camera, wipe the shaded one on with a matte
@@ -282,7 +282,7 @@ spring-chain|Each dot: previous dot's position.valueAtTime(time - .05), add a de
 flock|One path for the group on a null, each bird adds wiggle(.6,40) with its own seed and flaps out of phase
 falling-leaves|Particle World with a leaf texture, or 10 layers: slow fall, X sine, 3D rotation at different speeds
 cloud-drift|3 layers at speeds 1, 1.6 and 2.5, far ones smaller and paler, Motion Tile to loop
-sunrise|Sun Position Y slow ease-out, sky gradient colours on the same 60-90 frames, glow grows as it clears the horizon
+sunrise|Sun Position Y slow ease-out, sky gradient colours on the same 60-90 frames; the halo is a blurred copy of the sun (Glow leaves a green ring) and grows as it clears the horizon
 day-night|Sun and moon on opposite ends of a rotating null, sky colour linked to the null's rotation
 ocean-waves|3 wave shapes, each loops one wavelength in X at its own speed, plus a 4-6 px Y sine
 wind-gust|Stroke with Taper on, Trim Paths Start chases End by 8 frames, 14-18 frames total

@@ -6,135 +6,129 @@
 <title>ZOU library</title>
 <meta name="description" content="ZOU library: a visual dictionary of motion-design prompts, caption styles and animation principles, each with a live demo and an After Effects hint.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#141216;--card:#1e1b21;--line:#2c2830;--ink:#f3f0ea;--mut:#a59fa9;--acc:#ffd200}
+:root{color-scheme:dark;--bg:#04060f;--card:#0a1024;--line:#152044;--ink:#f1f7ff;--mut:#a9bbde;--acc:#3781fc;--ice:#cbe9fd;--fill:linear-gradient(180deg,#2b68fc,#1443dc)}
 :root[data-theme=light]{color-scheme:light;--bg:#f4f2ee;--card:#fff;--line:#e2ddd5;--ink:#17141a;--mut:#615b66;--acc:#f2c200}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+/* page background: soft pools of the palette that drift slowly; stays put while the page scrolls */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body::before{inset:-15%;background:
+ radial-gradient(42% 46% at 20% 16%,rgba(25,81,252,.5),transparent 72%),
+ radial-gradient(38% 44% at 86% 30%,rgba(55,129,252,.3),transparent 72%),
+ radial-gradient(46% 48% at 72% 90%,rgba(11,44,177,.62),transparent 74%),
+ radial-gradient(34% 38% at 12% 84%,rgba(102,185,253,.2),transparent 72%),
+ linear-gradient(165deg,#03124a,#04060f 48%,#03195b);animation:drift 36s ease-in-out infinite alternate;will-change:transform}
+/* fine grain, so the dark gradient shows no stripes */
+body::after{inset:0;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{from{transform:translate3d(-4%,-3%,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.12)}}
 h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
-.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.w{max-width:1480px;margin:0 auto;padding:0 clamp(18px,3.4vw,48px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header.w{padding:26px 18px 20px;display:flex;justify-content:center;border-bottom:1px solid var(--line)}
-.zou{margin:0;font-size:min(72px,7.4vw);line-height:1}
-.zou .row{display:flex;align-items:flex-end;gap:.08em;padding:0 .25em;border-bottom:.12em solid #3a3540;box-shadow:0 .16em .2em -.14em rgba(0,0,0,.7)}
-.zou .bk{width:.82em;border-radius:.06em .06em .02em .02em;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:.12em 0;box-shadow:inset -.06em 0 0 rgba(0,0,0,.18)}
-.zou .bk i{display:block;width:100%;height:.07em;background:currentColor;opacity:.28}
-.zou .bk b{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-weight:800;font-size:.74em;line-height:1;color:inherit}
-.zou .gap{width:.42em}
+header.w{padding-top:26px;padding-bottom:14px}
+.zou{margin:0;font:700 clamp(52px,5.4vw,72px)/1 Outfit,"Segoe UI",sans-serif;letter-spacing:-.04em;color:#f1f7ff}
+.zou .lg{display:flex;align-items:center;width:max-content}
+.zou small{font-size:.38em;font-weight:300;letter-spacing:0;color:var(--ice);align-self:flex-end;margin:0 0 .3em .5em}
+.zou .tr{position:relative;width:1.34em;height:.75em;margin:.1em .05em 0 .04em}
+.zou .tr i{position:absolute;top:0;width:.75em;height:.75em;border-radius:50%;background:linear-gradient(115deg,var(--a),var(--b));box-shadow:inset 0 0 0 1.5px var(--e),inset 0 .07em .12em -.06em var(--e),inset 0 -.08em .15em -.09em var(--e),0 .08em .25em -.1em #1951fc;animation:oroll 1s cubic-bezier(.3,1.45,.45,1) .15s backwards}
+.zou .o1{--a:#03195b;--b:#020d33;--e:#1f49d8;left:0;opacity:.6}
+.zou .o2{--a:#0b2cb1;--b:#061c80;--e:#3f6dff;--x:-.196em;left:.196em;opacity:.85}
+.zou .o3{--a:#1951fc;--b:#0f38cf;--e:#6b9dff;--x:-.393em;left:.393em}
+.zou .o4{--a:#e2f3ff;--b:#6fb2fd;--e:#fff;--x:-.59em;left:.59em}
+.zou:hover .tr i{animation-name:oroll2}
+@keyframes oroll{from{transform:translateX(var(--x,0))}}
+@keyframes oroll2{from{transform:translateX(var(--x,0))}}
 h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h1 b{color:var(--acc)}
-.zou{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
-.lead{color:var(--mut);max-width:64ch;margin:10px 0 0}
-.how{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
-.how span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
-.how code{color:var(--acc);font-weight:600;font-family:inherit}
-.demo{display:inline-flex;align-items:center;gap:8px}
-.demo i{display:inline-block;width:46px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),var(--acc))}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
-.bar .w{display:flex;flex-direction:column;gap:8px}
-#q{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-#q:focus,.chip:focus-visible,.c:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
-.chip{flex:none;font:600 14px Inter,sans-serif;padding:9px 13px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--acc);color:#17141a;border-color:var(--acc)}
-#say{color:var(--mut);font-size:14px}
-.chips.sub{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;flex-wrap:wrap;overflow:visible}
-.chips.sub .chip{font-size:13px;min-height:36px;padding:7px 11px;background:var(--bg)}
-.chips.sub .chip[aria-pressed=true]{background:var(--acc);color:#17141a}
+h1 b{color:#7cc4ff}
+.bar{position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(125,180,255,.16);padding:14px 0 12px;transition:background .2s}
+.bar.stuck{background:color-mix(in srgb,#050c2a 78%,transparent);backdrop-filter:blur(18px) saturate(1.3)}
+.bar .w{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px 16px;align-items:center}
+#q{grid-column:1/-1;width:100%;font:16px Inter,sans-serif;height:48px;padding:0 20px;border-radius:999px;border:1px solid #1d2c5c;background:var(--card);color:var(--ink);animation:qin .22s cubic-bezier(.2,.8,.2,1)}
+#q[hidden]{display:none}
+@keyframes qin{from{opacity:0;transform:translateY(-6px)}}
+#sb{grid-column:2;grid-row:1;align-self:start;margin:-2px 0;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid #1d2c5c;background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#sb:hover,#sb[aria-expanded=true]{background:var(--fill);border-color:#3781fc;color:#fff}
+#sb:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#sb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#sb .x,#sb[aria-expanded=true] .s{display:none}
+#sb[aria-expanded=true] .x{display:block}
+#q::placeholder{color:var(--mut)}
+#q:focus,.chip:focus-visible,.c:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#chips{grid-column:1;grid-row:1;flex-wrap:wrap}
+.chip{flex:none;font:500 14px Inter,sans-serif;padding:0 15px;height:40px;border-radius:999px;border:1px solid transparent;background:none;color:var(--mut);cursor:pointer;transition:color .2s,background .2s}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--fill);color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgba(203,233,253,.55),0 6px 20px -8px #1951fc}
+.chips.sub{grid-column:1/-1;flex-wrap:wrap;overflow:visible;gap:6px;padding-top:2px}
+.chips.sub .chip{font-size:13px;height:34px;padding:0 13px;border-color:var(--line)}
+.chips.sub .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ice);background:var(--ice);color:#03195b;box-shadow:none}
 .chips.sub[hidden]{display:none}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:1240px){#chips{gap:2px}#chips .chip{padding:0 11px}}
+/* phones: one row that scrolls sideways, fading out at the edge */
+@media (max-width:700px){#chips{flex-wrap:nowrap;padding-right:28px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}}
 </style>
 <header class="w">
-  <h1 class="zou" aria-label="ZOU library"><span class="row" aria-hidden="true"><span class="bk" style="background:#ffd200;color:#17141a;height:1.3em"><i></i><b>Z</b><i></i></span><span class="bk" style="background:#7F77DD;color:#fff;height:1.18em"><i></i><b>O</b><i></i></span><span class="bk" style="background:#f3f0ea;color:#17141a;height:1.38em"><i></i><b>U</b><i></i></span><span class="gap"></span><span class="bk" style="background:#534AB7;color:#fff;height:1.26em"><i></i><b>L</b><i></i></span><span class="bk" style="background:#ffd200;color:#17141a;height:1.12em"><i></i><b>I</b><i></i></span><span class="bk" style="background:#AFA9EC;color:#17141a;height:1.36em"><i></i><b>B</b><i></i></span><span class="bk" style="background:#3C3489;color:#fff;height:1.22em"><i></i><b>R</b><i></i></span><span class="bk" style="background:#e8e4dc;color:#17141a;height:1.32em;transform:rotate(-7deg);transform-origin:0 100%;margin-left:.14em"><i></i><b>A</b><i></i></span><span class="bk" style="background:#7F77DD;color:#fff;height:1.16em"><i></i><b>R</b><i></i></span><span class="bk" style="background:#ffd200;color:#17141a;height:1.28em"><i></i><b>Y</b><i></i></span></span></h1>
+  <h1 class="zou" aria-label="ZOU library"><span class="lg" aria-hidden="true">Z<span class="tr"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></span>U<small>library</small></span></h1>
 </header>
 <div class="bar"><div class="w">
-  <input id="q" type="search" aria-label="Search the library" placeholder="Search: bounce, glitch, photo, caption… (press / to jump here)" autocomplete="off">
+  <button id="sb" type="button" aria-label="Search" aria-expanded="false" aria-controls="q"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+  <input id="q" hidden type="search" aria-label="Search the library" placeholder="Search bounce, glitch, photo…" autocomplete="off">
   <div class="chips" id="chips"></div>
   <div class="chips sub" id="sub" hidden></div>
   <div id="say">Loading…</div>
 </div></div>
 
 <style>
-main{padding:10px 0 60px}
-.tbas{margin:56px 0 0;padding:26px 0 0;border-top:2px solid var(--acc)}
-.tbas h1{font-size:clamp(34px,5vw,52px);font-weight:700}
-.tbas p{color:var(--mut);max-width:70ch;margin:8px 0 0}
-section{margin-top:30px}
-h2{font-size:clamp(24px,3.2vw,32px);font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-h2 small{font:400 15px Inter,sans-serif;color:var(--mut)}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
-.g.tall{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-.c{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;font:inherit}
-.c:hover{border-color:var(--acc)}
-.tx{padding:9px 11px 11px;display:flex;flex-direction:column;gap:3px}
-.ad{font:800 18px "Inter Tight",Inter,sans-serif;color:var(--acc);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-:root[data-theme=light] .ad{color:#17141a}
-.sf{font:600 11px Inter,sans-serif;background:var(--acc);color:#17141a;border-radius:6px;padding:2px 6px}
-.ne{font-size:14px;line-height:1.35}
-.mt{font-size:13px;color:var(--mut)}
-.c{background:linear-gradient(180deg,#24212a,#1a171d);border:1px solid #2f2b35;border-radius:16px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 20px -14px rgba(0,0,0,.8)}
-.c:hover,.c:focus-visible{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 18px 40px -16px rgba(255,210,0,.45)}
-.mv{border-radius:15px 15px 0 0;overflow:hidden}
-.mv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%,transparent 70%,rgba(0,0,0,.35));z-index:2}
-.tx{padding:12px 14px 14px;gap:5px}
-.ad{font-size:20px;letter-spacing:-.01em}
-.ne{font-size:14.5px}
-.mt{align-self:flex-start;font:600 12px Inter,sans-serif;color:var(--mut);background:#141216;border:1px solid #2f2b35;border-radius:999px;padding:3px 9px}
-.sf{box-shadow:0 0 12px rgba(255,210,0,.45)}
-h2 small{font:600 13px Inter,sans-serif;color:var(--acc);background:rgba(255,210,0,.1);border:1px solid rgba(255,210,0,.25);border-radius:999px;padding:3px 10px}
-section{margin-top:40px}
-.g{gap:18px}
-:root[data-theme=light] .c{background:#fff;border-color:var(--line)}
-:root[data-theme=light] .mt{background:var(--bg);border-color:var(--line)}
-@media (prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
-.ad{font:600 17px "SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif!important;letter-spacing:-.01em;color:var(--ink)!important;gap:4px 8px}
-.ad .px{color:var(--mut);font-weight:500}
-.ad .nn{color:var(--ink)}
-.ad .sf,.ad .pt{margin-left:0}
-.c:hover .ad .nn{color:var(--acc)}
-/* off-screen cards are skipped, so their animations cost nothing */
-.c{content-visibility:auto;contain-intrinsic-size:auto 250px auto 400px}
-.mc{position:relative}
-.mc .mv{cursor:zoom-in}
-.mc .tx{cursor:copy;flex:1}
-.mc .ne{font-weight:600}
-.mc .ex{color:var(--mut)}
-.mc .ae{font:500 12px/1.45 Inter,sans-serif}
-.mc .ae b{color:var(--ink);font-weight:600}
-.c.mc .ex,.c.mc .ae{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.mc .ex{border:0;background:none;padding:0;margin:0}
-.mc .cpb{margin-top:auto}
-.fav{position:absolute;top:6px;right:6px;z-index:4;width:40px;height:40px;border:0;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}
+main{padding-top:0;padding-bottom:96px}
+.tbas{margin:88px 0 0}
+.tbas:first-child{margin-top:56px}
+.tbas h1{font-size:clamp(38px,5vw,64px);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.tbas h1 small{font:500 18px Inter,sans-serif;letter-spacing:0;color:var(--mut)}
+.tbas p{color:var(--mut);max-width:62ch;margin:16px 0 0;font-size:17px}
+section{margin-top:56px}
+h2{font-size:clamp(21px,2vw,26px);font-weight:600;letter-spacing:-.015em;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{font:500 14px Inter,sans-serif;letter-spacing:0;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:24px;margin-top:22px}
+.c{position:relative;display:flex;flex-direction:column;text-align:left;color:inherit;padding:11px;border-radius:44px;border:1.5px solid transparent;box-shadow:inset 0 0 22px -6px rgba(55,129,252,.55),0 14px 30px -22px #1951fc;
+ --rim:linear-gradient(135deg,#7db4ff 0,#2a56d8 16%,#16286a 42%,#1b3590 66%,#4f8dff 88%,#a9d4ff 100%);
+ background:linear-gradient(160deg,#0d1a47,#070d24 45%,#0b1a52) padding-box,var(--rim) border-box;content-visibility:auto;contain-intrinsic-size:auto 300px auto 300px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .25s}
+/* light caught in the glass: highlights that follow the curve of the corners, kept off the preview */
+.c::before{content:"";position:absolute;inset:1px;border-radius:42px;z-index:3;pointer-events:none;padding:5px;
+ background:conic-gradient(from 0deg,rgba(125,180,255,.12) 0,rgba(125,180,255,.12) 26deg,#eaf6ff 47deg,rgba(55,129,252,.2) 66deg,transparent 100deg,rgba(55,129,252,.25) 118deg,#66b9fd 134deg,transparent 156deg,transparent 200deg,#b5dcff 226deg,rgba(55,129,252,.2) 250deg,transparent 285deg,#a9d4ff 312deg,rgba(125,180,255,.12) 336deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:blur(1.6px);opacity:.75;transition:opacity .3s}
+.c:hover::before{opacity:1}
+.c:has(.dm){content-visibility:visible}
+.c .mv{border-radius:32px;overflow:hidden}
+/* visible on hover, or the glow would be cut at the card's edge */
+.c:hover,.c:has(:focus-visible){content-visibility:visible;z-index:2;transform:translateY(-8px);--rim:linear-gradient(135deg,#e6f5ff 0,#5b9bff 20%,#2f6bff 50%,#5b9bff 80%,#fff 100%);background:linear-gradient(160deg,#143083,#0a1438 45%,#1238a8) padding-box,var(--rim) border-box;box-shadow:inset 0 0 28px -4px rgba(102,185,253,.7),0 0 42px -2px rgba(55,129,252,.55),0 26px 44px -18px #000}
+/* keeps the cursor on the card while it rises */
+.c:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+/* code demos are drawn for 240x135 and scaled to the card */
+.dm{position:absolute;left:0;top:0;width:240px;height:135px;transform-origin:0 0;transform:scale(var(--k,1))}
+.mc .tx{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 16px 12px}
+.nmw{font:600 16px/1.35 Inter,sans-serif;letter-spacing:-.012em;overflow-wrap:anywhere}
+.mc .cpb{flex:none;align-self:flex-start;margin:auto 0 0;font:500 13px Inter,sans-serif;height:36px;padding:0 15px;border-radius:999px;border:1px solid #3a62c9;background:linear-gradient(180deg,rgba(55,129,252,.28),rgba(11,44,177,.22));box-shadow:inset 0 1px 0 rgba(203,233,253,.35);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mc .cpb:hover,.mc .cpb.ok{background:var(--fill);border-color:#3781fc;color:#fff}
+.fav{position:absolute;top:24px;right:24px;z-index:4;width:40px;height:40px;border:0;border-radius:999px;background:rgba(4,6,15,.62);backdrop-filter:blur(8px);color:#fff;font-size:17px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
 .c:hover .fav,.c:focus-within .fav,.fav[aria-pressed=true]{opacity:1}
-.fav[aria-pressed=true]{color:var(--acc)}
-.fav:focus-visible,.cpb:focus-visible,dialog button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;opacity:1}
+.fav[aria-pressed=true]{color:#7cc4ff}
+.fav:focus-visible,.cpb:focus-visible{outline:2px solid var(--acc);outline-offset:2px;opacity:1}
 @media (hover:none){.fav{opacity:.85}}
-#none{padding:40px 0;color:var(--mut)}
-dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);overflow:auto}
-dialog::backdrop{background:rgba(8,7,10,.78)}
-.stage{background:#000;overflow:hidden;aspect-ratio:16/9;position:relative}
-.stage .mv{position:absolute;left:0;top:0;width:240px;height:135px;aspect-ratio:auto;border-radius:0;transform-origin:0 0}
-.stage .mv::after{display:none}
-.dctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:center}
-.dctl button,.dx button{font:600 14px Inter,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.dctl button[aria-pressed=true]{background:var(--acc);color:#17141a;border-color:var(--acc)}
-.dctl .sp{flex:1}
-.dx{padding:18px;display:flex;flex-direction:column;gap:14px}
-.dx h2{font-size:26px;overflow-wrap:anywhere}
-.dx p{margin:0;max-width:70ch}
-.dx h3{margin:0 0 4px;font:600 14px Inter,sans-serif;color:var(--mut)}
-.dx .row{display:flex;flex-wrap:wrap;gap:8px}
-#toast{z-index:9;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--acc);color:#17141a;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
-#toast.on{opacity:1}
-footer{color:var(--mut);font-size:14px;padding:0 0 40px}
+@media (prefers-reduced-motion:reduce){.c,.c:hover,.c:has(:focus-visible){transform:none;transition:none}}
+#none{padding:72px 0;color:var(--mut);font-size:17px}
+#none .chip{border-color:var(--line);color:var(--ink);margin-left:8px}
+#toast{z-index:9;position:fixed;left:50%;bottom:28px;transform:translate(-50%,8px);background:var(--ice);color:#03195b;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--mut);font-size:14px;padding-top:28px!important;padding-bottom:48px!important;border-top:1px solid rgba(125,180,255,.2)}
 </style>
 <main class="w" id="m"></main>
-<footer class="w">ZOU library · motion prompts, caption styles and animation principles for After Effects and Premiere Pro · click a preview to see it bigger and in slow motion · click the text to copy the call name.</footer>
-<dialog id="dlg" aria-labelledby="dn"></dialog>
+<footer class="w">Move the cursor onto a preview to play it. Press / to search.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>window.META=[];</script>
@@ -159,88 +153,77 @@ footer{color:var(--mut);font-size:14px;padding:0 0 40px}
 <script src="plugins.js"></script>
 <script src="polish.js"></script>
 <script src="sections.js"></script>
+<script src="videos.js"></script>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nm=a=>{const k=a.indexOf('-')+1;return '<span class="px">'+esc(a.slice(0,k))+'</span><span class="nn">'+esc(a.slice(k))+'</span>'};
+const UP={ui:'UI',rgb:'RGB',vhs:'VHS',tv:'TV','3d':'3D'};
+const nm=a=>{const s=a.slice(a.indexOf('-')+1).split('-').map(w=>UP[w]||w).join(' ');return esc(s[0].toUpperCase()+s.slice(1))};
 const norm=s=>' '+String(s).toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim()+' ';
-const $=i=>document.getElementById(i),sub=$('sub'),m=$('m'),q=$('q'),say=$('say'),chips=$('chips'),toast=$('toast'),dlg=$('dlg');
+const $=i=>document.getElementById(i),sub=$('sub'),m=$('m'),q=$('q'),say=$('say'),chips=$('chips'),toast=$('toast');
 const XS=[
- ['_M','m:','Motion prompts','prompt',window.MOTION,'English phrases for directing an animation, each with a live demo. Write them in the prompt in the order things should happen, or just say the call name ("use motion-slide-in"). The yellow tag shows which animation principle it uses.'],
- ['_X','t:','Transitions','transition',window.TRANSITIONS,'Ways to get from one shot or scene to the next, each with a live demo. Ask for one by its call name ("use motion-whip-pan"). Grouped by how they move: wipes, pushes, cuts, dissolves, object-led, seamless, and flash/glitch.'],
- ['_Q','q:','Transition principles','principle',window.TPRINCIPLES,'The rules behind good transitions: when to use one, which kind, and how to keep it invisible. Ask for them by call name ("follow principle-signature-return"). Use these to pick a transition from the Transitions tab.'],
- ['_C','c:','Caption styles','caption style',window.CAPTIONS,'Caption styles we use for speech captions across whole videos. Ask for one by its call name ("use caption-karaoke-green"); each card lists the exact font, size, colors and timing rules.'],
- ['_P','p:','Animation principles','principle',window.PRINCIPLES,'The 12 principles of animation: the rules that make motion feel natural. Ask for them by name ("add anticipation", "more squash and stretch") or by call name. Each card links to a motion prompt that uses it.']];
+ ['_M','m:','Motion prompts','prompt',window.MOTION,'Phrases for directing an animation. Move the cursor onto a preview to play it, then copy its prompt.'],
+ ['_X','t:','Transitions','transition',window.TRANSITIONS,'Ways to get from one shot or scene to the next, grouped by how they move.'],
+ ['_Q','q:','Transition principles','principle',window.TPRINCIPLES,'The rules behind good transitions: when to use one, which kind, and how to keep it invisible.'],
+ ['_C','c:','Caption styles','caption style',window.CAPTIONS,'Caption styles for speech across whole videos.'],
+ ['_P','p:','Animation principles','principle',window.PRINCIPLES,'The rules that make motion feel natural.']];
 const BY={};XS.forEach(([,,title,,L])=>(L||[]).forEach(r=>{BY[r.a]=r;r._n=norm(r.a);r._e=norm(r.en);r._s=norm([r.a,r.g,r.en,r.tr,r.ex,r.k,r.p||'',r.rel||'',r.ae||'',r.plug?'plugin '+r.plug.name:'',title].join(' '))}));
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('zou-saved')||'[]').filter(a=>BY[a]))}catch(e){}
 let sec='all',subOpen=true,shown=[];
-const plug=r=>r.plug?`<span class="plg ${r.plug.level}">${r.plug.level=='needs'?'Needs plugin':'Optional plugin'}: <b>${esc(r.plug.name)}</b> · ${esc(r.plug.by)} · ${esc(r.plug.cost)}<small>Without it: ${esc(r.plug.alt)}</small></span>`:'';
-const tags=r=>(r.p?`<span class="pt">${esc(r.p)}</span>`:'')+(r.plug?`<span class="pb2 ${r.plug.level}">${r.plug.level=='needs'?'Plugin':'Plugin optional'}</span>`:'');
-const star=a=>`<button class="fav" data-fav="${esc(a)}" aria-pressed="${fav.has(a)}" aria-label="Save ${esc(a)}">${fav.has(a)?'★':'☆'}</button>`;
-const card=r=>`<div class="c mc" tabindex="0" data-a="${esc(r.a)}"><span class="mv" aria-hidden="true" title="Open bigger">${r.demo}</span>${star(r.a)}<span class="tx" title="Copy the name"><span class="ad"><span class="nmw">${nm(r.a)}</span>${tags(r)}</span><span class="ne">${esc(r.en)}</span><span class="ex">${esc(r.ex)}</span>${r.ae?`<span class="ae"><b>After Effects:</b> ${esc(r.ae)}</span>`:''}${plug(r)}<button class="cpb" data-cp="${esc(r.ex)}">Copy prompt</button></span></div>`;
+// Saved is '_S', one type inside it is '_S:' + the section code
+const inSaved=()=>sec.startsWith('_S'),savedIn=X=>(X[4]||[]).filter(r=>fav.has(r.a)).length;
+const star=a=>`<button class="fav" data-fav="${esc(a)}" aria-pressed="${fav.has(a)}" aria-label="Save ${nm(a)}">${fav.has(a)?'★':'☆'}</button>`;
+const demo=r=>r.demo.startsWith('<video')?r.demo:`<span class="dm">${r.demo}</span>`;
+const card=r=>`<div class="c mc" data-a="${esc(r.a)}"><span class="mv" aria-hidden="true">${demo(r)}</span>${star(r.a)}<span class="tx"><span class="nmw">${nm(r.a)}</span><button class="cpb" data-cp="${esc(r.ex)}" aria-label="Copy prompt: ${nm(r.a)}">Copy prompt</button></span></div>`;
+const size=()=>{const v=m.querySelector('.c .mv');if(v)m.style.setProperty('--k',v.clientWidth/240)};
+addEventListener('resize',size);
 // whole-word starts first ("cut" should not find "execute"); loose match only if that finds nothing
 function score(r,t,loose){let s=0;for(const w of t){const f=loose?w:' '+w;if(!r._s.includes(f))return -1;s+=r._n.includes(' '+w+' ')?6:r._n.includes(f)?4:r._e.includes(f)?2:0}return s}
 function draw(){
  const t=norm(q.value).trim().split(' ').filter(Boolean);
  const run=loose=>{let n=0;const out=[];
   for(const [code,pre,title,unit,L,desc] of XS){
-   if(!L||!(sec==='all'||sec==='_S'||sec===code||sec.startsWith(pre)))continue;
+   if(!L||!(sec==='all'||sec==='_S'||sec==='_S:'+code||sec===code||sec.startsWith(pre)))continue;
    const G=new Map();
-   L.forEach((r,i)=>{if(sec.startsWith(pre)&&sec!==pre+r.g)return;if(sec==='_S'&&!fav.has(r.a))return;const s=t.length?score(r,t,loose):0;if(s<0)return;if(!G.has(r.g))G.set(r.g,[]);G.get(r.g).push([s,i,r])});
+   L.forEach((r,i)=>{if(sec.startsWith(pre)&&sec!==pre+r.g)return;if(inSaved()&&!fav.has(r.a))return;const s=t.length?score(r,t,loose):0;if(s<0)return;const k=inSaved()?'':r.g;if(!G.has(k))G.set(k,[]);G.get(k).push([s,i,r])});
    if(!G.size)continue;
    let gs=[...G];if(t.length){gs.forEach(g=>g[1].sort((a,b)=>b[0]-a[0]||a[1]-b[1]));gs.sort((a,b)=>b[1][0][0]-a[1][0][0])}
-   let h=`<div class="tbas"><h1>${title}</h1>${t.length?'':`<p>${desc}</p>`}</div>`;
-   const names=[];for(const [g,rs] of gs){n+=rs.length;h+=`<section><h2>${esc(g)} <small>${rs.length} ${unit}${rs.length>1?'s':''}</small></h2><div class="g">${rs.map(x=>{names.push(x[2].a);return card(x[2])}).join('')}</div></section>`}
+   let h=`<div class="tbas"><h1>${title}${inSaved()?` <small>${savedIn([,,,,L])}</small>`:''}</h1>${t.length||inSaved()?'':`<p>${desc}</p>`}</div>`;
+   const names=[];for(const [g,rs] of gs){n+=rs.length;h+=`<section>${g?`<h2>${esc(g)} <small>${rs.length}</small></h2>`:''}<div class="g">${rs.map(x=>{names.push(x[2].a);return card(x[2])}).join('')}</div></section>`}
    out.push([t.length?gs[0][1][0][0]:0,h,names]);
   }if(t.length)out.sort((a,b)=>b[0]-a[0]);shown=out.flatMap(x=>x[2]);return [n,out.map(x=>x[1]).join('')]};
  let [n,h]=run(false);if(!n&&t.length)[n,h]=run(true);
- m.innerHTML=h||(sec==='_S'&&!t.length?'<div id="none">Nothing saved yet. Press ☆ on a card and it will wait for you here.</div>':`<div id="none">Nothing matches "${esc(q.value)}"${sec==='all'?'. Try one simpler word, like zoom, bounce or text.':' in this section. <button class="chip" data-all>Search everything</button>'}</div>`);
- if(window.motionAfter)motionAfter(m);
+ m.innerHTML=h||(inSaved()&&!t.length?'<div id="none">Nothing saved yet. Press ☆ on a card and it will wait for you here.</div>':`<div id="none">Nothing matches "${esc(q.value)}"${sec==='all'?'. Try one simpler word, like zoom, bounce or text.':' in this section. <button class="chip" data-all>Search everything</button>'}</div>`);
+ size();if(window.motionAfter)motionAfter(m);
  say.textContent=n+' card'+(n===1?'':'s')+(t.length?' found':'');
 }
-const topOf=x=>x==='all'||x[0]==='_'?x:XS.find(s=>x.startsWith(s[1]))[0];
+const topOf=x=>x.startsWith('_S')?'_S':x==='all'||x[0]==='_'?x:XS.find(s=>x.startsWith(s[1]))[0];
 function bar(){
  const top=topOf(sec),X=XS.find(s=>s[0]===top);
  chips.innerHTML=[['all','All'],...XS.map(s=>[s[0],s[2]]),['_S','★ Saved'+(fav.size?' '+fav.size:'')]].map(([g,ad])=>`<button class="chip" data-g="${g}" aria-pressed="${g===top}"${g[0]==='_'&&g!=='_S'?` aria-expanded="${g===top&&subOpen}"`:''}>${esc(ad)}${g[0]==='_'&&g!=='_S'?' <span aria-hidden="true">▾</span>':''}</button>`).join('');
+ if(top==='_S'){const F=XS.filter(savedIn);sub.hidden=!F.length;sub.innerHTML=[['_S','All saved',fav.size],...F.map(x=>['_S:'+x[0],x[2],savedIn(x)])].map(([g,ad,n])=>`<button class="chip" data-g="${g}" aria-pressed="${g===sec}">${ad} ${n}</button>`).join('');return}
  sub.hidden=!X||!subOpen;
  sub.innerHTML=X?[[top,'Everything here'],...[...new Set((X[4]||[]).map(r=>r.g))].map(g=>[X[1]+g,g])].map(([g,ad])=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===sec}">${esc(ad)}</button>`).join(''):'';
 }
-const toTop=()=>{const y=document.querySelector('.bar').offsetTop;if(scrollY>y)scrollTo(0,y)};
+const headH=()=>document.querySelector('header').offsetHeight;
+const stick=()=>document.querySelector('.bar').classList.toggle('stuck',scrollY>headH());addEventListener('scroll',stick,{passive:true});stick();
+const toTop=()=>{const y=headH();if(scrollY>y)scrollTo(0,y)};
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.dataset.g;if(topOf(sec)===g&&g!=='all'&&g!=='_S'){subOpen=!subOpen;bar();return}subOpen=true;sec=g;bar();draw();toTop()});
 sub.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sec=b.dataset.g;bar();draw();toTop()});
+const sb=$('sb');
+function find(on){q.hidden=!on;sb.setAttribute('aria-expanded',on);sb.setAttribute('aria-label',on?'Close search':'Search');if(on)q.focus();else{if(q.value){q.value='';draw();toTop()}sb.focus()}}
+sb.addEventListener('click',()=>find(q.hidden));
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();find(false)}});
 let qt;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{draw();toTop()},120)});
 let tt;const show=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1700)};
-function copy(a){const fb=()=>{const t=document.createElement('textarea');t.value=a;(dlg.open?dlg:document.body).appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}t.remove();show(ok?'Copied "'+a+'"':'Could not copy. Name: '+a)};try{navigator.clipboard.writeText(a).then(()=>show('Copied "'+a+'"'),fb)}catch(e){fb()}}
-function toggle(a){fav.has(a)?fav.delete(a):fav.add(a);try{localStorage.setItem('zou-saved',JSON.stringify([...fav]))}catch(e){}document.querySelectorAll('[data-fav="'+a+'"]').forEach(b=>{b.setAttribute('aria-pressed',fav.has(a));b.textContent=(fav.has(a)?'★':'☆')+(b.classList.contains('fav')?'':fav.has(a)?' Saved':' Save')});bar();if(sec==='_S'&&!dlg.open)draw()}
-
-// bigger view with slow motion
-let cur=null,rate=1,paused=false;
-const anims=()=>{const s=dlg.querySelector('.stage');return s?s.getAnimations({subtree:true}):[]};
-const fit=()=>{const s=dlg.querySelector('.stage');if(s)s.firstElementChild.style.transform='scale('+s.clientWidth/240+')'};
-function speed(){anims().forEach(a=>{a.playbackRate=rate;paused?a.pause():a.play()});dlg.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rate));const p=dlg.querySelector('[data-pp]');if(p)p.textContent=paused?'Play':'Pause'}
-function open(a){const r=BY[a];if(!r)return;cur=a;rate=1;paused=false;
- // the demo is on the page twice now, so its svg ids need their own names
- let d=r.demo;[...new Set([...d.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]))].forEach(i=>{d=d.split('id="'+i+'"').join('id="'+i+'_big"').split('#'+i+')').join('#'+i+'_big)').split('"#'+i+'"').join('"#'+i+'_big"')});
- const rel=r.rel&&BY[r.rel];
- dlg.innerHTML=`<div class="stage" aria-hidden="true"><span class="mv">${d}</span></div><div class="dctl"><button data-pp>Pause</button><button data-r="1">Normal</button><button data-r="0.5">Half speed</button><button data-r="0.25">Quarter speed</button><span class="sp"></span><button data-step="-1" aria-label="Previous card">←</button><button data-step="1" aria-label="Next card">→</button><button data-x>Close</button></div><div class="dx mc"><h2 id="dn">${esc(r.a)}</h2><p>${esc(r.en)}</p><div class="row"><button data-cp="${esc(r.a)}">Copy name</button><button data-cp="${esc(r.ex)}">Copy prompt</button><button data-fav="${esc(r.a)}" aria-pressed="${fav.has(a)}">${fav.has(a)?'★ Saved':'☆ Save'}</button></div><div><h3>Prompt</h3><p>${esc(r.ex)}</p></div>${r.ae?`<div><h3>After Effects</h3><p>${esc(r.ae)}</p></div>`:''}${plug(r)}${rel?`<div class="row"><button data-open="${esc(r.rel)}">Related: ${esc(r.rel)}</button></div>`:''}</div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;if(window.motionAfter)motionAfter(dlg);fit();speed();if(!anims().length)dlg.querySelectorAll('[data-pp],[data-r]').forEach(b=>b.hidden=true);
- history.replaceState(null,'','#'+a)}
-const step=n=>{const i=shown.indexOf(cur);if(shown.length)open(shown[(i+n+shown.length)%shown.length])};
-addEventListener('resize',()=>dlg.open&&fit());
-dlg.addEventListener('close',()=>{dlg.innerHTML='';history.replaceState(null,'',location.pathname+location.search);if(sec==='_S')draw()});
-dlg.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if('x' in D)dlg.close();else if('pp' in D){paused=!paused;speed()}else if(D.r){rate=+D.r;paused=false;speed()}else if(D.step){step(+D.step);dlg.querySelector('[data-step="'+D.step+'"]').focus()}else if(D.cp)copy(D.cp);else if(D.fav)toggle(D.fav);else if(D.open)open(D.open)});
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+function copy(a){const done='Prompt copied';const fb=()=>{const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}t.remove();show(ok?done:'Could not copy')};try{navigator.clipboard.writeText(a).then(()=>show(done),fb)}catch(e){fb()}}
+function toggle(a){fav.has(a)?fav.delete(a):fav.add(a);try{localStorage.setItem('zou-saved',JSON.stringify([...fav]))}catch(e){}document.querySelectorAll('[data-fav="'+a+'"]').forEach(b=>{b.setAttribute('aria-pressed',fav.has(a));b.textContent=fav.has(a)?'★':'☆'});if(sec.startsWith('_S:')&&!savedIn(XS.find(x=>'_S:'+x[0]===sec)))sec='_S';bar();if(inSaved())draw()}
 
 m.addEventListener('click',e=>{if(e.target.closest('[data-all]')){sec='all';bar();draw();return}
- const f=e.target.closest('[data-fav]');if(f)return toggle(f.dataset.fav);const p=e.target.closest('[data-cp]');if(p)return copy(p.dataset.cp);
- const c=e.target.closest('.c');if(!c)return;e.target.closest('.mv')?open(c.dataset.a):copy(c.dataset.a)});
-m.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('c'))open(e.target.dataset.a)});
-addEventListener('keydown',e=>{if(e.key==='/'&&!dlg.open&&document.activeElement!==q){e.preventDefault();q.focus();q.select()}});
-const fromHash=()=>{const a=decodeURIComponent(location.hash.slice(1));if(BY[a]&&a!==cur)open(a)};
-addEventListener('hashchange',fromHash);
-bar();draw();fromHash();
+ const f=e.target.closest('[data-fav]');if(f)return toggle(f.dataset.fav);const p=e.target.closest('[data-cp]');if(p){p.classList.add('ok');p.textContent='Copied';setTimeout(()=>{p.classList.remove('ok');p.textContent='Copy prompt'},1400);return copy(p.dataset.cp)}});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();find(true);q.select()}});
+bar();draw();
 }
 </script>
 </body>
