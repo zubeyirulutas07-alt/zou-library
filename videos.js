@@ -3,7 +3,7 @@
 // videos/<call name>.mp4 on a loop while the cursor is on the card.
 // The principle cards still use their code demos; those loop the same way.
 (function(){
-for(const L of [window.MOTION,window.TRANSITIONS,window.CAPTIONS])(L||[]).forEach(r=>{
+for(const L of [window.MOTION,window.STYLES,window.TRANSITIONS,window.CAPTIONS])(L||[]).forEach(r=>{
  r.demo=`<video class="aev" data-v="${r.a}" muted playsinline preload="none" tabindex="-1"></video>`});
 const st=document.createElement('style');st.textContent='.mv video.aev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0b0d14}';document.head.appendChild(st);
 // stills load only near the screen

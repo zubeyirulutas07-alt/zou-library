@@ -150,6 +150,7 @@ footer{color:var(--mut);font-size:14px;padding-top:28px!important;padding-bottom
 <script src="motion18.js"></script>
 <script src="motion19.js"></script>
 <script src="motion20.js"></script>
+<script src="motion21.js"></script>
 <script src="captions.js"></script>
 <script src="plugins.js"></script>
 <script src="polish.js"></script>
@@ -165,6 +166,7 @@ const norm=s=>' '+String(s).toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim()+' '
 const $=i=>document.getElementById(i),sub=$('sub'),m=$('m'),q=$('q'),say=$('say'),chips=$('chips'),toast=$('toast');
 const XS=[
  ['_M','m:','Motion prompts','prompt',window.MOTION,'Phrases for directing an animation. Move the cursor onto a preview to play it, then copy its prompt.'],
+ ['_Y','y:','Styles','prompt',window.STYLES,'Effects sorted by the look of the video they belong to. Pick a style and stay in it.'],
  ['_X','t:','Transitions','transition',window.TRANSITIONS,'Ways to get from one shot or scene to the next, grouped by how they move.'],
  ['_Q','q:','Transition principles','principle',window.TPRINCIPLES,'The rules behind good transitions: when to use one, which kind, and how to keep it invisible.'],
  ['_C','c:','Caption styles','caption style',window.CAPTIONS,'Caption styles for speech across whole videos.'],
